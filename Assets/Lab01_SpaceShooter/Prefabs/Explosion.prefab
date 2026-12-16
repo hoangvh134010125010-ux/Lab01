@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6782386332649353569}
   - component: {fileID: 2526711263853709068}
   - component: {fileID: 4775820582428598996}
+  - component: {fileID: -5639591393758583355}
   m_Layer: 0
   m_Name: Explosion
   m_TagString: Untagged
@@ -4894,3 +4895,16 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+--- !u!114 &-5639591393758583355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6976786342626809720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f94e3b8d62c57b843bc9c0f7968705ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Lab01.AutoDestroy
+  _lifeTime: 1.5

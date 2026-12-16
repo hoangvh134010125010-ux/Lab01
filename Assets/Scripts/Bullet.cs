@@ -32,9 +32,10 @@ namespace Lab01
         {
             if (_isPlayerBullet)
             {
-                for (int i = Hazard.ACTIVE_HAZARDS.Count - 1; i >= 0; i--)
+                Hazard[] hazards = FindObjectsByType<Hazard>(FindObjectsSortMode.None);
+                for (int i = hazards.Length - 1; i >= 0; i--)
                 {
-                    Hazard hazard = Hazard.ACTIVE_HAZARDS[i];
+                    Hazard hazard = hazards[i];
                     if (hazard == null) continue;
 
                     float dist = Vector3.Distance(transform.position, hazard.transform.position);

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5000549574105492963}
   - component: {fileID: 3004989182623615901}
+  - component: {fileID: 4082410015608489762}
   m_Layer: 0
   m_Name: PlayerShip
   m_TagString: Untagged
@@ -131,6 +132,28 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &4082410015608489762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2396689665645057635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c32244ed955a455479ec39a6a14bf882, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Lab01.PlayerShip
+  _moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _moveSpeed: 8
+  _bulletPrefab: {fileID: 640959372462129616, guid: 911a019a0024143e3a9a487622de41df, type: 3}
+  _muzzle: {fileID: 9139876090515982292}
+  _fireRate: 0.2
+  _shootClip: {fileID: 8300000, guid: 0a9817d75f7c64ff3994a37e24126b93, type: 3}
+  _hitRadius: 0.7
+  _invincibleDuration: 2
+  _explosionPrefab: {fileID: 6976786342626809720, guid: 73a1b89c5ac7d4f4fa5494c0142e6991, type: 3}
+  _explosionClip: {fileID: 8300000, guid: 75357fed904834c369ff340e48356ffb, type: 3}
 --- !u!1 &6235210716444422523
 GameObject:
   m_ObjectHideFlags: 0
@@ -156,7 +179,7 @@ Transform:
   m_GameObject: {fileID: 6235210716444422523}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.5199999, z: 1.3649999}
+  m_LocalPosition: {x: -2.64, y: -1.49, z: 1.3649999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

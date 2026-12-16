@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 3447983971657824414}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.59999996, z: -1.620536}
+  m_LocalPosition: {x: -2.49, y: -1.35, z: 1.26}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -40,6 +40,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 779774211059613018}
+  - component: {fileID: 40394663644069160}
   m_Layer: 0
   m_Name: EnemyShip
   m_TagString: Untagged
@@ -64,6 +65,27 @@ Transform:
   - {fileID: 5881109885349983682}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &40394663644069160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6127703908236895087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 035d2f6eecc50af4fad34237df7592a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Lab01.EnemyShip
+  _maxHp: 2
+  _scoreValue: 10
+  _MoveSpeed: 3
+  _hitRadius: 0.7
+  _explosionPrefab: {fileID: 6976786342626809720, guid: 73a1b89c5ac7d4f4fa5494c0142e6991, type: 3}
+  _explosionClip: {fileID: 8300000, guid: bba781961eef64ca88a461050f4a866e, type: 3}
+  _enemyBulletPrefab: {fileID: 4472569562684700414, guid: d8bd8b158bdf847a3bedb6648f0e8842, type: 3}
+  _muzzle: {fileID: 5881109885349983682}
+  _fireInterval: 1.5
 --- !u!1001 &7201324268955847148
 PrefabInstance:
   m_ObjectHideFlags: 0

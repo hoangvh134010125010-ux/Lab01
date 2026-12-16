@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8651176808180857517}
+  - component: {fileID: 98184911279029469}
   m_Layer: 0
   m_Name: EnemyBullet
   m_TagString: Untagged
@@ -32,6 +33,22 @@ Transform:
   - {fileID: 5461751228650242859}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &98184911279029469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4472569562684700414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b69ac30575729c488df4358f8fc5233, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Lab01.Bullet
+  _speed: 15
+  _damage: 2
+  _hitRadius: 0.25
+  _isPlayerBullet: 0
 --- !u!1 &7008120551243936981
 GameObject:
   m_ObjectHideFlags: 0

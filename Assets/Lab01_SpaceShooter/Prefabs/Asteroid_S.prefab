@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8725796583007693604}
+  - component: {fileID: 2700299371552711574}
   m_Layer: 0
   m_Name: Asteroid_S
   m_TagString: Untagged
@@ -32,6 +33,24 @@ Transform:
   - {fileID: 4976626976504794598}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2700299371552711574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 941910320160988919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e36db7e7ead958243b3c1676a3a37c4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Lab01.Hazard
+  _maxHp: 5
+  _scoreValue: 20
+  _MoveSpeed: 3
+  _hitRadius: 0.7
+  _explosionPrefab: {fileID: 6976786342626809720, guid: 73a1b89c5ac7d4f4fa5494c0142e6991, type: 3}
+  _explosionClip: {fileID: 8300000, guid: e3ee6e30ea63047edaf8ca3519a89daa, type: 3}
 --- !u!1001 &4799217224135780877
 PrefabInstance:
   m_ObjectHideFlags: 0
