@@ -1,0 +1,3 @@
+Bgm_Menu.wav, Bgm_Game.wav: nhạc tự tổng hợp cho môn 3D Game Engine, dùng tự do.
+Click.ogg: Kenney Interface Sounds (kenney.nl), CC0 1.0.
+NewRecord.ogg: Kenney Music Jingles (kenney.nl), CC0 1.0.

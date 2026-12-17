@@ -128,6 +128,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 177864679}
+  - component: {fileID: 177864680}
   m_Layer: 0
   m_Name: Spawner
   m_TagString: Untagged
@@ -150,6 +151,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &177864680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 177864678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2de9382e3781f6a4aae803d4e234cdb6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Lab01.HazardSpawner
+  _hazardPrefabs:
+  - {fileID: 6027987700216278374, guid: 50a97de860fbd41869c519d755506c57, type: 3}
+  - {fileID: 7592895581343447070, guid: 1fcb34489dff74fd0aefaee03b870dfe, type: 3}
+  - {fileID: 941910320160988919, guid: 90f9fe7aebc2a426e9ba5055af253441, type: 3}
+  - {fileID: 6127703908236895087, guid: 292135e043975428598b6268e8270436, type: 3}
+  _spawnInterval: 1.5
+  _minSpawnInterval: 0.5
+  _intervalDecreaseRate: 0.02
+  _spawnOffsetZ: 1.5
 --- !u!1 &477106690
 GameObject:
   m_ObjectHideFlags: 0
@@ -289,6 +311,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerShip
       objectReference: {fileID: 0}
+    - target: {fileID: 4082410015608489762, guid: 3ef201679709d411aa0613169a346ff1, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 0a9817d75f7c64ff3994a37e24126b93, type: 3}
+    - target: {fileID: 4082410015608489762, guid: 3ef201679709d411aa0613169a346ff1, type: 3}
+      propertyPath: _moveAction
+      value: 
+      objectReference: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    - target: {fileID: 4082410015608489762, guid: 3ef201679709d411aa0613169a346ff1, type: 3}
+      propertyPath: _explosionClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 75357fed904834c369ff340e48356ffb, type: 3}
     - target: {fileID: 5000549574105492963, guid: 3ef201679709d411aa0613169a346ff1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -328,6 +362,18 @@ PrefabInstance:
     - target: {fileID: 5000549574105492963, guid: 3ef201679709d411aa0613169a346ff1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9139876090515982292, guid: 3ef201679709d411aa0613169a346ff1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.88
+      objectReference: {fileID: 0}
+    - target: {fileID: 9139876090515982292, guid: 3ef201679709d411aa0613169a346ff1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.56
+      objectReference: {fileID: 0}
+    - target: {fileID: 9139876090515982292, guid: 3ef201679709d411aa0613169a346ff1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.89
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5180,6 +5226,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1072422726}
   - component: {fileID: 1072422725}
+  - component: {fileID: 1072422727}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -5299,6 +5346,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1072422727
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1072422724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa491e58d6c63414d8269d601ad75af3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Lab01.GameManager
+  _minX: -16
+  _maxX: 16
+  _minZ: -9
+  _maxZ: 9
 --- !u!1 &1498654885
 GameObject:
   m_ObjectHideFlags: 0

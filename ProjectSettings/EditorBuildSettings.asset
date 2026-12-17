@@ -6,7 +6,13 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Lab02_SpaceShooterUI/Scenes/Lab02_Start.unity
+    guid: f82a191443ed29d478e0c9bc68fbb884
+  - enabled: 1
+    path: Assets/Lab02_SpaceShooterUI/Scenes/Lab02_Loading.unity
+    guid: e002ee4d86152b246b9b2a7cc58724a5
+  - enabled: 1
+    path: Assets/Lab02_SpaceShooterUI/Scenes/Lab02_Game.unity
+    guid: 37e09a73ceadb73408ffb3103218ae13
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
