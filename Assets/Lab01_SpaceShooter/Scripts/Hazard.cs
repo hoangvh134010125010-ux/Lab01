@@ -9,7 +9,7 @@ namespace Lab01
         [SerializeField] private int _maxHp = 2;
         [SerializeField] private int _scoreValue = 10;
         [SerializeField] private protected float _MoveSpeed = 3f;
-        [SerializeField] private float _hitRadius = 0.7f;
+        [SerializeField] private float _hitRadius = 1f;
 
         [Header("Effects")]
         [SerializeField] private GameObject _explosionPrefab;

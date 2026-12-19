@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 using System.Collections;
 using Unity.Mathematics;
 using Unity.VisualScripting;
+using UnityEngine.EventSystems;
 
 
 namespace Lab01
@@ -18,8 +19,8 @@ namespace Lab01
         [SerializeField] private float _fireRate = 0.2f;
         [SerializeField] private AudioClip _shootClip;
         [Header("Combat")]
-        [SerializeField] private float _hitRadius = 0.7f;
-        [SerializeField] private float _invincibleDuration = 2f;
+        [SerializeField] private float _hitRadius = 1f;
+        [SerializeField] private float _invincibleDuration = 1f;
         [SerializeField] private GameObject _explosionPrefab;
         [SerializeField] private AudioClip _explosionClip;
         private Camera _mainCamera;
@@ -36,7 +37,7 @@ namespace Lab01
         }
         private void Update()
         {
-            if (GameManager.Instance.IsGameOver) return;
+            if (GameManager.Instance.IsGameOver || GameManager.Instance == null || Time.timeScale == 0) return;
 
             HandleMovement();
             HandleAiming();
@@ -73,6 +74,7 @@ namespace Lab01
         private void HandleShooting()
         {
             if (Mouse.current == null || _bulletPrefab == null || _muzzle == null) return;
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return; 
 
             if (Mouse.current.leftButton.isPressed && Time.time >= _nextFireTime)
             {

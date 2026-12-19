@@ -137,5 +137,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Lab01.Bullet
   _speed: 15
   _damage: 3
-  _hitRadius: 0.25
+  _hitRadius: 0.5
   _isPlayerBullet: 1

@@ -47,12 +47,14 @@ namespace Lab01
         {
             if (IsGameOver) return;
             Score += points;
+            onScoreChanged?.Invoke(Score);
             LogStatus();
         }
         public void LoseLife()
         {
             if (IsGameOver) return;
             Lives --;
+            onLivesChanged?.Invoke(Lives);
             LogStatus();
 
             if(Lives <= 0)
@@ -63,6 +65,7 @@ namespace Lab01
         private void TriggerGameOver()
         {
            IsGameOver = true;
+           onGameOver?. Invoke();
             Debug.Log($"GameOver! Final Score: {Score}. Press R to Restart!!!");
         }
         private void RestartGame()

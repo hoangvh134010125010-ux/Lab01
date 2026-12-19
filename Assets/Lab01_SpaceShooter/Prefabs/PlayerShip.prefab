@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4082410015608489762}
   m_Layer: 0
   m_Name: PlayerShip
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -56,7 +56,7 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
+  MinDistance: 0.95976925
   MaxDistance: 500
   Pan2D: 0
   rolloffMode: 0
@@ -179,7 +179,7 @@ Transform:
   m_GameObject: {fileID: 6235210716444422523}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.64, y: -1.49, z: 1.3649999}
+  m_LocalPosition: {x: -0, y: 2.47, z: -0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -207,7 +207,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ec399f127222145c3837fd2d2767b56d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.9999999
+      value: -0.04
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ec399f127222145c3837fd2d2767b56d, type: 3}
       propertyPath: m_LocalPosition.y
@@ -215,7 +215,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ec399f127222145c3837fd2d2767b56d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.4999999
+      value: -0.17
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ec399f127222145c3837fd2d2767b56d, type: 3}
       propertyPath: m_LocalRotation.w
