@@ -10,6 +10,7 @@ namespace Lab02
         [SerializeField] private AudioClip _bgmClip;
 
         private AudioSource _bgmSource;
+        private AudioSource _sfxSource;
 
         public bool IsMusicEnabled { get; private set; }
 
@@ -40,6 +41,8 @@ namespace Lab02
             {
                 _bgmSource.Play();
             }
+            _sfxSource = gameObject.AddComponent<AudioSource>();
+            _sfxSource.playOnAwake = false;
         }
 
         public void ToggleMusic()
@@ -59,6 +62,13 @@ namespace Lab02
             if (_bgmSource != null)
             {
                 _bgmSource.mute = !IsMusicEnabled;
+            }
+        }
+        public void PlaySfx(AudioClip clip, float volume = 1f)
+        {
+            if (clip != null && _sfxSource != null)
+            {
+                _sfxSource.PlayOneShot(clip, volume);
             }
         }
     }

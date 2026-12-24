@@ -1,6 +1,7 @@
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Lab02
 {
@@ -32,7 +33,7 @@ namespace Lab02
 
         public void OnPressReplayBtn()
         {
-            SceneTransitionManager.LoadSceneDirect(SceneTransitionManager.GAME_SCENE);
+            SceneTransitionManager.LoadSceneDirect(SceneManager.GetActiveScene().name);
         }
 
         public void OnPressHomeBtn()
