@@ -55,3 +55,70 @@ Nâng cấp hoàn thiện giao diện cho game *Space Ship Shooter* (từ Lab 01
   * **DOTween (HOTween v2)** – Demigiant (Standard Unity Asset Store EULA / DOTween License).
   * **TextMesh Pro** – Unity Technologies (Unity Companion License).
 * **Mã nguồn:** Mã nguồn trong `Assets/Lab02_SpaceShooterUI/Scripts/` được viết cho mục đích học tập môn 3D Game Engine.
+===================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================
+## Lab 03 - Cloud Jumping
+
+Game platformer 3D góc nhìn ngang phát triển trên Unity 6 (Universal 3D): người chơi điều khiển nhân vật nhảy liên tục qua ba loại đám mây, vung gậy đánh quái bay, bắn tia sáng dịch chuyển bằng năng lượng, thu thập phần thưởng và đi càng xa càng tốt.
+
+### Điều khiển
+| Phím / Thao tác | Chức năng |
+| :--- | :--- |
+| `A / D` hoặc `Phím mũi tên Trái / Phải` | Di chuyển trái, phải và quay mặt theo hướng đi |
+| `Space` | Nhảy (chỉ nhảy được khi đang đứng trên mây) |
+| `Chuột trái` hoặc `J` | Vung gậy tấn công quái phía trước mặt |
+| `Chuột phải` hoặc `E` | Bắn tia sáng dịch chuyển lên đám mây đầu tiên tia chạm vào (tốn năng lượng) |
+| Nút `Pause` trên HUD | Tạm dừng game và mở Pause Popup |
+
+### Danh sách tính năng đã làm
+* **Di chuyển vật lý & Camera:**
+  * Điều khiển nhân vật đi trái/phải và nhảy bằng `Rigidbody` trong `FixedUpdate`, tự quay mặt theo hướng di chuyển.
+  * Kiểm tra tiếp đất bằng `Physics.OverlapSphere` theo Layer `Cloud`, chặn nhảy giữa không trung.
+  * Camera bám theo nhân vật mượt bằng `Vector3.SmoothDamp` trong `LateUpdate`.
+* **Hệ thống 3 loại mây (tối thiểu 10 đám mây trong màn chơi):**
+  * `Cloud_Normal`: rung cảnh báo và rơi dần sau một khoảng thời gian khi nhân vật đứng lên.
+  * `Cloud_Slippery`: gắn `PhysicsMaterial` ma sát thấp khiến nhân vật vẫn trượt khi thả phím, đồng thời rơi dần sau khi đứng lên.
+  * `Cloud_Special`: không rơi và đặt sẵn các phần thưởng phía trên.
+* **Đánh gậy & Tia sáng dịch chuyển:**
+  * Vung gậy có hoạt ảnh DOTween, quét quái phía trước bằng `Physics.OverlapSphere` và gây sát thương thông qua `IDamageable`.
+  * Bắn tia sáng bằng `Physics.Raycast` theo hướng chuột, hiển thị tia bằng `LineRenderer`, dịch chuyển nhân vật lên bề mặt đám mây đầu tiên chạm vào và tiêu hao năng lượng (không dùng được khi thiếu năng lượng).
+* **Quái & Phần thưởng:**
+  * Quái bay (`FlyingMonster`) di chuyển tuần tra ngang màn hình; chạm nhân vật gây mất máu qua `Trigger`, trúng đòn đánh gậy sẽ bị hạ.
+  * Ba loại phần thưởng (`Reward_Health`, `Reward_Coin`, `Reward_Energy`) cài đặt `ICollectable`, thu thập qua `Trigger`.
+* **Điểm số, Kết thúc & Giao diện:**
+  * Điểm tính theo quãng đường đi xa nhất cộng với số tiền nhặt được; rơi khỏi màn chơi (`DeathZone` / giới hạn trục Y) hoặc hết máu sẽ mở `ResultPopup`, lưu kỷ lục mới và cho phép chơi lại.
+  * HUD hiển thị máu, năng lượng, điểm, tiền, nút `Pause` và bảng hướng dẫn phím điều khiển; cập nhật theo cơ chế event và tái sử dụng sprite, font, Popup cùng `AudioManager` từ Lab 02.
+
+### Các file của Lab trước đã sửa
+| File | Nội dung chỉnh sửa |
+| :--- | :--- |
+| `Assets/Lab02_SpaceShooterUI/Scripts/Popups/PausePopup.cs` | Đổi hàm `OnPressReplayBtn()` tải lại `SceneManager.GetActiveScene().name` thay vì cố định `Lab02_Game` để dùng chung cho cả Lab 02 và Lab 03. |
+| `Assets/Lab02_SpaceShooterUI/Scripts/Popups/ResultPopup.cs` | Đổi hàm `OnPressReplayBtn()` tải lại `SceneManager.GetActiveScene().name` tương tự `PausePopup.cs`. |
+| `Assets/Lab02_SpaceShooterUI/Scripts/Core/AudioManager.cs` | Bổ sung `AudioSource` phụ và hàm `PlaySfx(AudioClip, float)` để phát hiệu ứng âm thanh dùng chung cho Lab 03 mà không ảnh hưởng nhạc nền của Lab 02. |
+
+### Mô tả ngắn từng script (`Assets/Lab03_CloudJumping/Scripts/`)
+| Đường dẫn | Mô tả |
+| :--- | :--- |
+| `Interfaces/IDamageable.cs` | Interface định nghĩa hành vi nhận sát thương (`TakeDamage`) cho nhân vật và quái. |
+| `Interfaces/ICollectable.cs` | Interface định nghĩa hành vi nhặt vật phẩm (`Collect`) cho các phần thưởng. |
+| `Core/CloudGameManager.cs` | Singleton tính điểm theo quãng đường và số tiền, kiểm tra điều kiện thua khi rơi, lưu điểm cao nhất và phát event cập nhật HUD. |
+| `Core/CameraFollower.cs` | Bám theo vị trí nhân vật mượt trong `LateUpdate` và giới hạn độ cao thấp nhất của camera. |
+| `Core/DeathZone.cs` | Vùng Trigger đặt dưới đáy màn chơi, kích hoạt Game Over khi nhân vật rơi vào. |
+| `Player/PlayerStats.cs` | Quản lý máu, năng lượng, trạng thái bất tử nhấp nháy, cài đặt `IDamageable` và gọi `ICollectable.Collect()` trong `OnTriggerEnter`. |
+| `Player/PlayerMover.cs` | Xử lý di chuyển trái/phải, quán tính trượt trên mây trơn và nhảy bằng `Rigidbody` trong `FixedUpdate`. |
+| `Player/PlayerAttack.cs` | Xử lý vung gậy bằng DOTween, quét quái phía trước bằng `Physics.OverlapSphere` và gây sát thương qua `IDamageable`. |
+| `Player/TeleportBeam.cs` | Bắn tia `Physics.Raycast`, vẽ tia bằng `LineRenderer`, kiểm tra và trừ năng lượng rồi dịch chuyển nhân vật lên đám mây chạm đầu tiên. |
+| `Clouds/CloudType.cs` | Enum phân loại 3 loại mây (`Normal`, `Slippery`, `Special`). |
+| `Clouds/CloudPlatform.cs` | Xử lý hành vi rung cảnh báo và rơi dần bằng `Rigidbody.MovePosition` cho mây thường và mây trơn khi nhân vật đứng lên. |
+| `Entities/FlyingMonster.cs` | Điều khiển quái bay tuần tra ngang màn hình trong `FixedUpdate`, gây sát thương qua `Trigger` và cài đặt `IDamageable`. |
+| `Entities/RewardType.cs` | Enum phân loại 3 loại phần thưởng (`Health`, `Coin`, `Energy`). |
+| `Entities/RewardItem.cs` | Cài đặt `ICollectable`, tự xoay bằng DOTween và cộng máu, tiền hoặc năng lượng khi nhân vật nhặt. |
+| `UI/CloudGameScreen.cs` | Điều khiển HUD Lab 03 theo event và kết nối `PausePopup`, `ResultPopup` tái sử dụng từ Lab 02. |
+
+### Nguồn Asset & Giấy phép
+* **Starter Package:** Các mô hình 3D, Physics Material và âm thanh được cung cấp trong `Lab03_starter.unitypackage` của môn học *3D Game Engine* (giảng viên Trần Văn Tiến).
+* **Tái sử dụng từ Lab 02:** Sprite UI, font TextMesh Pro, nhạc nền và các Prefab Popup từ `Lab02_starter.unitypackage`.
+* **Chi tiết Asset & Giấy phép:** *(Sao chép danh sách tác giả và giấy phép cụ thể của từng model, âm thanh từ file `Assets/Lab03_CloudJumping/README.md` vào đây trước khi commit).*
+* **Thư viện bên thứ ba:**
+  * **DOTween (HOTween v2)** – Demigiant (Standard Unity Asset Store EULA / DOTween License).
+  * **TextMesh Pro** – Unity Technologies (Unity Companion License).
+* **Mã nguồn:** Mã nguồn trong `Assets/Lab03_CloudJumping/Scripts/` được viết cho mục đích học tập môn 3D Game Engine.
