@@ -22,6 +22,8 @@ namespace Lab02
 
         public void OnPressHomeBtn()
         {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
             SceneTransitionManager.LoadSceneDirect(SceneTransitionManager.START_SCENE);
         }
     }

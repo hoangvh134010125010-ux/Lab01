@@ -10,6 +10,7 @@ namespace Lab02
         [SerializeField] private TMP_Text _scoreTxt;
         [SerializeField] private TMP_Text _highScoreTxt;
         [SerializeField] private GameObject _newRecordPanel;
+        [SerializeField] private string _replaySceneOverride = "";
 
         public void ShowResult(int score, int highScore, bool isNewRecord)
         {
@@ -33,11 +34,16 @@ namespace Lab02
 
         public void OnPressReplayBtn()
         {
-            SceneTransitionManager.LoadSceneDirect(SceneManager.GetActiveScene().name);
+            string targetScene = string.IsNullOrEmpty(_replaySceneOverride)
+        ? SceneManager.GetActiveScene().name
+        : _replaySceneOverride;
+            SceneTransitionManager.LoadSceneDirect(targetScene);
         }
 
         public void OnPressHomeBtn()
         {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
             SceneTransitionManager.LoadSceneDirect(SceneTransitionManager.START_SCENE);
         }
 
